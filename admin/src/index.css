@@ -1,0 +1,245 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@100..900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+    font-family: 'Inter', 'Poppins', system-ui, -apple-system, sans-serif;
+}
+
+.active hr {
+    @apply block
+}
+
+@media (max-width:740px) {
+    .active  p{
+        @apply text-white bg-primary
+    }
+}
+
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    @apply bg-muted;
+}
+
+::-webkit-scrollbar-thumb {
+    @apply bg-muted-foreground/30 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground/50;
+}
+
+@layer base {
+    :root {
+        /* Modern Medical Color Palette */
+        --background: 220 20% 97%; /* Clean white-gray */
+        --foreground: 224 71% 4%; /* Deep blue-black */
+        --card: 0 0% 100%; /* Pure white */
+        --card-foreground: 224 71% 4%;
+        --popover: 0 0% 100%;
+        --popover-foreground: 224 71% 4%;
+        --primary: 221 83% 53%; /* Medical blue */
+        --primary-foreground: 210 40% 98%;
+        --secondary: 220 14% 96%; /* Light gray */
+        --secondary-foreground: 220 9% 46%;
+        --muted: 220 14% 96%;
+        --muted-foreground: 220 9% 46%;
+        --accent: 221 83% 96%; /* Very light blue */
+        --accent-foreground: 221 83% 53%;
+        --destructive: 0 84% 60%; /* Medical red for alerts */
+        --destructive-foreground: 210 40% 98%;
+        --success: 142 71% 45%; /* Medical green */
+        --success-foreground: 210 40% 98%;
+        --warning: 38 92% 50%; /* Medical amber */
+        --warning-foreground: 210 40% 98%;
+        --border: 220 13% 91%;
+        --input: 220 13% 91%;
+        --ring: 221 83% 53%;
+        --radius: 0.75rem;
+
+        /* Custom medical app variables */
+        --sidebar-bg: 220 20% 99%;
+        --hover-bg: 221 83% 97%;
+        --active-bg: 221 83% 53%;
+        --text-primary: 224 71% 4%;
+        --text-secondary: 220 9% 46%;
+        --gradient-primary: linear-gradient(135deg, hsl(221, 83%, 53%) 0%, hsl(221, 83%, 63%) 100%);
+        --gradient-secondary: linear-gradient(135deg, hsl(220, 14%, 96%) 0%, hsl(220, 13%, 91%) 100%);
+        --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+        --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+    }
+
+    .dark {
+        --background: 224 71% 4%;
+        --foreground: 210 40% 98%;
+        --card: 224 71% 6%;
+        --card-foreground: 210 40% 98%;
+        --popover: 224 71% 4%;
+        --popover-foreground: 210 40% 98%;
+        --primary: 221 83% 63%;
+        --primary-foreground: 224 71% 4%;
+        --secondary: 215 28% 17%;
+        --secondary-foreground: 210 40% 98%;
+        --muted: 215 28% 17%;
+        --muted-foreground: 217 11% 65%;
+        --accent: 215 28% 17%;
+        --accent-foreground: 210 40% 98%;
+        --destructive: 0 63% 61%;
+        --destructive-foreground: 210 40% 98%;
+        --success: 142 71% 45%;
+        --success-foreground: 210 40% 98%;
+        --warning: 38 92% 50%;
+        --warning-foreground: 210 40% 98%;
+        --border: 215 28% 17%;
+        --input: 215 28% 17%;
+        --ring: 221 83% 63%;
+
+        /* Dark mode custom variables */
+        --sidebar-bg: 224 71% 5%;
+        --hover-bg: 215 28% 17%;
+        --active-bg: 221 83% 63%;
+        --text-primary: 210 40% 98%;
+        --text-secondary: 217 11% 65%;
+        --gradient-primary: linear-gradient(135deg, hsl(221, 83%, 63%) 0%, hsl(221, 83%, 73%) 100%);
+        --gradient-secondary: linear-gradient(135deg, hsl(215, 28%, 17%) 0%, hsl(215, 28%, 12%) 100%);
+    }
+}
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+
+    body {
+        @apply bg-background text-foreground;
+        @apply antialiased;
+    }
+
+    html {
+        @apply scroll-smooth;
+    }
+}
+
+@layer components {
+    /* Custom component classes for consistency */
+    .glass-card {
+        @apply backdrop-blur-sm bg-white/80 border border-border/50;
+    }
+
+    .medical-gradient {
+        background: var(--gradient-primary);
+    }
+
+    .section-padding {
+        @apply px-4 sm:px-6 lg:px-8;
+    }
+
+    .container-width {
+        @apply mx-auto max-w-7xl;
+    }
+
+    .text-balance {
+        text-wrap: balance;
+    }
+
+    .animate-fade-in {
+        animation: fadeIn 0.5s ease-in-out;
+    }
+
+    .animate-slide-up {
+        animation: slideUp 0.5s ease-out;
+    }
+
+    .animate-scale-in {
+        animation: scaleIn 0.3s ease-out;
+    }
+}
+
+@layer utilities {
+    /* Custom utility classes */
+    .shadow-soft {
+        box-shadow: var(--shadow-md);
+    }
+
+    .shadow-glow {
+        box-shadow: 0 0 0 1px hsl(var(--ring) / 0.1), var(--shadow-lg);
+    }
+
+    .border-gradient {
+        border: 1px solid;
+        border-image: var(--gradient-primary) 1;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Sonner toast customization */
+[data-sonner-toaster] {
+    --normal-bg: hsl(var(--card));
+    --normal-border: hsl(var(--border));
+    --normal-text: hsl(var(--foreground));
+    --success-bg: hsl(var(--success) / 0.1);
+    --success-border: hsl(var(--success));
+    --success-text: hsl(var(--success-foreground));
+    --error-bg: hsl(var(--destructive) / 0.1);
+    --error-border: hsl(var(--destructive));
+    --error-text: hsl(var(--destructive-foreground));
+    --warning-bg: hsl(var(--warning) / 0.1);
+    --warning-border: hsl(var(--warning));
+    --warning-text: hsl(var(--warning-foreground));
+}
+
+[data-sonner-toast] {
+    @apply rounded-lg shadow-lg border;
+}
+
+[data-sonner-toast][data-type="success"] {
+    @apply bg-success/10 border-success text-success-foreground;
+}
+
+[data-sonner-toast][data-type="error"] {
+    @apply bg-destructive/10 border-destructive text-destructive-foreground;
+}
+
+[data-sonner-toast][data-type="warning"] {
+    @apply bg-warning/10 border-warning text-warning-foreground;
+}

@@ -1,0 +1,10 @@
+.idea
+
+admin/node_modules
+admin/.env
+
+backend/node_modules
+backend/.env
+
+frontend/node_modules
+frontend/.env
